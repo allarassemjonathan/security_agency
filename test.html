@@ -1,0 +1,79 @@
+<html>
+    <style>
+        .carousel {
+  position: relative;
+  max-width: 800px;
+  margin: 50px auto;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+}
+
+.slides img {
+  width: 100%;       /* each image takes full width of the carousel */
+  height: 400px;     /* consistent height */
+  object-fit: cover; /* nicely fill the space */
+  flex-shrink: 0;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.prev { left: 15px; }
+.next { right: 15px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .slides img {
+    height: 250px;
+  }
+}
+
+    </style>
+<section id="gallery" class="carousel">
+  <div class="slides">
+    <img src="https://picsum.photos/id/1015/800/400" alt="Sécurité">
+    <img src="https://picsum.photos/id/1025/800/400" alt="Nettoyage">
+    <img src="https://picsum.photos/id/1035/800/400" alt="Restauration">
+    <img src="https://picsum.photos/id/1045/800/400" alt="Extra">
+  </div>
+  <button class="carousel-btn prev">❮</button>
+  <button class="carousel-btn next">❯</button>
+</section>
+<script>
+const slides = document.querySelector('.slides');
+const images = document.querySelectorAll('.slides img');
+const prevBtn = document.querySelector('.prev');
+const nextBtn = document.querySelector('.next');
+
+let index = 0;
+
+function showSlide(i) {
+  index = (i + images.length) % images.length; // wrap around
+  slides.style.transform = `translateX(${-index * 100}%)`;
+}
+
+prevBtn.addEventListener('click', () => showSlide(index - 1));
+nextBtn.addEventListener('click', () => showSlide(index + 1));
+
+// Optional: auto-slide every 5s
+setInterval(() => showSlide(index + 1), 5000);
+</script>
+
+</style>
+</html>

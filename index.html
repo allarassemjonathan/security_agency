@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lat Dior Sécurité</title>
+
+  <!-- Montserrat font + Font Awesome (icons) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- AOS (Animate on Scroll) same exact library used on the example site -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --green: #006400;
+      --yellow: #FFD700;
+      --black: #000;
+      --muted: #f5f6f7;
+      --card-border: #e6e6e6;
+      --shadow: rgba(0,0,0,0.08);
+      --max-page-width: 1200px;
+      --container-pad: 20px;
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    /* Global layout */
+    body { margin:0; background: #fff; color:#222; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    .container { max-width: var(--max-page-width); margin: 0 auto; padding: 30px var(--container-pad); box-sizing: border-box; }
+
+    header {
+      background: var(--green);
+      color: #fff;
+      padding: 24px 0;
+      position: sticky; top: 0; z-index: 999;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    header .container { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    header h1 { margin:0; font-size:1.15rem; letter-spacing:0.4px; }
+    header .subtitle { opacity:0.95; font-weight:500; font-size:0.95rem; margin:0; }
+
+    nav a { color: #fff; text-decoration:none; margin-left:14px; font-weight:600; opacity:0.95; }
+    nav a:hover { color: var(--yellow); }
+
+    /* Intro */
+    #intro { text-align:center; padding: 48px 0; }
+    #intro h2 { margin:0 0 12px 0; color:var(--green); font-size:1.6rem; }
+    #intro p { max-width:900px; margin: 12px auto 0; color:#333; line-height:1.5; }
+
+    /* centered logo */
+    .logo-container { text-align:center; margin: 28px 0; }
+    .logo { max-width: 180px; height:auto; display:inline-block; border-radius:8px; }
+
+    /* About */
+    .about { background:#fff; padding: 30px 0; text-align:center; }
+    .about h2 { color:var(--green); margin-bottom:10px; }
+    .about p { max-width:900px; margin:0 auto 18px; line-height:1.6; color:#333; }
+
+    #services {
+      text-align: center;
+    }
+
+    #services h2 {
+      display: inline-block;
+      text-align: center;
+      margin: 0 auto 30px auto;
+    }
+
+    /* Inline image between about & gallery */
+    .section-image { text-align:center; margin:32px 0; }
+    .section-image img { max-width:100%; height:auto; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.08); display:block; margin:0 auto; }
+    
+    /* Image Carousel (reduced size) */
+.image-carousel {
+  position: relative;
+  display: inline-block;
+  max-width: 500px;   /* reduced from 700px */
+  width: 80%;         /* reduced from 90% */
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.image-track {
+  display: flex;
+  transition: transform 0.8s ease-in-out;
+}
+
+.image-track img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.image-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 8px;        /* slightly smaller buttons */
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 2;
+  font-size: 16px;     /* slightly smaller icons */
+  transition: background 0.3s;
+}
+
+.image-btn:hover {
+  background: rgba(0,0,0,0.7);
+}
+
+.prev-img { left: 12px; }
+.next-img { right: 12px; }
+
+@media (max-width: 600px) {
+  .image-carousel {
+    max-width: 400px;
+    width: 90%;
+  }
+  .image-btn {
+    padding: 6px;
+    font-size: 14px;
+  }
+}
+
+    /* Services grid - paramedical style */
+    #services { padding: 24px 0; }
+    #services h2 { margin-bottom: 16px; color:var(--green); text-align:left; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items:start; }
+
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 6px 18px var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+
+    .service-header { display:flex; gap:12px; align-items:center; margin-bottom:8px; }
+    .service-header .icon { background:var(--muted); color:var(--green); padding:10px; border-radius:8px; font-size:1.1rem; display:inline-flex; width:44px; height:44px; align-items:center; justify-content:center; }
+    .service-header h3 { margin:0; font-size:1.05rem; color:#111; }
+    .service-description { color:#555; margin:8px 0 0; font-size:0.95rem; line-height:1.45; }
+
+    .service-extra {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 0.45s ease, opacity 0.35s ease, padding 0.35s ease;
+      padding: 0 0;
+    }
+    .service-card.open .service-extra {
+      max-height: 1000px; /* large enough for content */
+      opacity: 1;
+      padding-top:12px;
+    }
+
+    .service-extra p { margin:10px 0; color:#444; line-height:1.5; }
+    .service-extra img { width:100%; border-radius:8px; margin-top:10px; }
+
+    /* Small caption / price style if needed */
+    .service-price { font-weight:600; color:#222; margin-top:6px; display:block; }
+
+    /* Carousel */
+    .carousel { position: relative; max-width: 900px; margin: 36px auto; overflow: hidden; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); background:#fafafa; }
+    .slides { display:flex; transition: transform 0.6s ease-in-out; width:100%; }
+    .slides .slide { width:100%; flex-shrink:0; display:flex; align-items:center; justify-content:center; padding: 12px; box-sizing:border-box; }
+    .slides img { width:100%; max-height:420px; object-fit:cover; border-radius:10px; display:block; }
+    .carousel-btn { position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.45); color:#fff; border:none; padding:10px 12px; cursor:pointer; border-radius:50%; z-index:3; }
+    .prev { left:12px; } .next { right:12px; }
+    .carousel-dots { text-align:center; padding:10px 0 18px 0; }
+    .carousel-dots button { width:10px; height:10px; border-radius:50%; border: none; margin:0 6px; background:#ddd; cursor:pointer; }
+    .carousel-dots button.active { background:var(--green); }
+
+  /* About section small carousel */
+  .about-carousel {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  }
+  .about-slides {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+  }
+  .about-slide {
+    flex: 0 0 100%;
+    text-align: center;
+  }
+  .about-slide img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+  .about-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .about-prev { left: 15px; }
+  .about-next { right: 15px; }
+
+  @media (max-width: 700px) {
+    .about-slide img { max-height: 260px; }
+  }
+
+    /* Galerie*/
+    #gallery { padding: 28px 0; text-align:center; color:#006400;}
+
+    /* Localisation */
+    #localisation {
+      padding: 28px 0;
+      text-align: center;
+      color: #006400;
+    }
+
+    .map-wrap {
+      display: flex;
+      justify-content: center; /* centers the iframe horizontally */
+    }
+
+    .map-wrap iframe {
+      width: 80%;         /* reduce from 100% to 80% of container width */
+      max-width: 600px;   /* prevent it from getting too wide on big screens */
+      height: 260px;      /* reduced from 340px for smaller height */
+      border: 0;
+      border-radius: 10px;
+    }
+    
+    /* contact us */
+
+
+    /* Contact */
+    #contact {
+      padding: 28px 0;
+      text-align: center; /* centers the title and optional info text */
+      color: #006400;     /* optional: keeps it consistent with localisation */
+    }
+
+    #contact h2 {
+      margin-bottom: 20px;
+    }
+
+    .contact-form {
+      max-width: 600px;   /* slightly narrower for better balance */
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;   /* keeps form fields aligned neatly */
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      font-family: inherit;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .contact-form button {
+      background: var(--green);
+      color: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .contact-form button:hover {
+      background: #058a58; /* darker green hover effect */
+    }
+
+    #contact p {
+      text-align: center;
+      margin-top: 12px;
+      color: #555;
+    }
+
+    /* Footer */
+    footer { text-align:center; padding:18px 0; color:#666; border-top:1px solid var(--card-border); margin-top:24px; }
+
+    /* Responsive tweaks */
+    @media (max-width: 900px) {
+      .logo { max-width: 150px; }
+      .slides img { max-height: 320px; }
+    }
+    @media (max-width: 600px) {
+      header .container { flex-direction:column; gap:10px; text-align:center; }
+      #intro { padding: 28px 14px; }
+      .slides img { max-height: 220px; }
+      .service-header .icon { width:40px; height:40px; }
+    }
+    /* === Header Responsive + Logo === */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--yellow);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+/* Intro logo */
+.intro-logo-container {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.intro-logo {
+  width: 140px;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Responsive header behavior */
+@media (max-width: 800px) {
+  header .container {
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: var(--green);
+    width: 100%;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .brand {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .brand-text {
+    text-align: center;
+  }
+}
+
+/* Style the content image in the intro section (not the logo) */
+#intro img:not(.intro-logo) {
+  display: block;
+  margin: 20px auto;
+  width: 60%;
+  max-width: 450px;
+  height: auto;
+  border-radius: 12px; /* same rounded corners as other images */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); /* soft shadow behind image */
+  object-fit: cover;
+}
+
+/* Slightly smaller and centered on mobile */
+@media (max-width: 600px) {
+  #intro img:not(.intro-logo) {
+    width: 80%;
+    max-width: 320px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- AOS script loaded in body so animations work on load -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<header data-aos="fade-down" data-aos-duration="900">
+  <div class="container">
+    <!-- LOGO + TITLE GROUP -->
+    <div class="brand">
+      <img src="https://allarassemjonathan.github.io/logo_lat_dior.jpg" alt="Logo Lat Dior Sécurité" class="header-logo">
+      <div class="brand-text">
+        <h1 style="margin:0; font-size:1.05rem">Lat Dior <span style="color:var(--yellow)">Sécurité</span></h1>
+        <p class="subtitle" style="margin:4px 0 0 0; opacity:0.95">Sécurité • Nettoyage • Restauration</p>
+      </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="nav-links">
+      <a href="#intro">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#about">À propos</a>
+      <a href="#gallery">Galerie</a>
+      <a href="#localisation">Localisation</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- MOBILE MENU BUTTON -->
+    <button class="nav-toggle"><i class="fas fa-bars"></i></button>
+  </div>
+</header>
+
+<!-- Intro -->
+<section id="intro" class="container" data-aos="fade-up" data-aos-duration="1000">
+  <!-- Centered logo before title -->
+  <div class="intro-logo-container" data-aos="zoom-in" data-aos-duration="900">
+    <img src="https://allarassemjonathan.github.io/logo_lat_dior.jpg" alt="Logo Lat Dior Sécurité" class="intro-logo">
+  </div>
+
+  <h2>Bienvenue chez Lat Dior Sécurité</h2>
+  <p>
+    Nous proposons des services intégrés de sécurité, nettoyage et restauration,
+    pensés pour garantir sérénité et qualité au quotidien. Notre approche associe
+    savoir-faire humain et bonnes pratiques pour répondre aux besoins spécifiques
+    de chaque client.
+  </p>
+  <br>
+  <img src="https://allarassemjonathan.github.io/moto_guy.jpeg" alt="Gardien en service" style="width:60%; max-width: 450px;"> 
+</section>
+
+    <!-- About -->
+    <section id="about" class="about container" data-aos="fade-up" data-aos-duration="1000">
+      <h2>À propos de nous</h2>
+      <p>Lat Dior Sécurité est une entreprise multi-services qui place la confiance et la qualité au cœur de son action. Notre objectif est de devenir un partenaire incontournable pour nos clients. Nous coupons court aux préoccupations opérationnelles en fournissant des solutions sur-mesure, fiables et réactives.</p>
+    </section>
+
+  <!-- Image between About and Gallery -->
+  <div class="section-image reveal">
+    <div class="image-carousel">
+      <div class="image-track">
+        <img src="https://allarassemjonathan.github.io/dame_good.jpeg" alt="Gardien en service">
+        <img src="https://allarassemjonathan.github.io/gardien.jpeg" alt="Gardien en service">
+        <img src="https://allarassemjonathan.github.io/gardien2.jpeg" alt="Agent en mission">
+        <img src="https://allarassemjonathan.github.io/gardien3.jpg" alt="Agent de nuit">
+        <img src="https://allarassemjonathan.github.io/installation.jpg" alt="Agent de nuit">
+      </div>
+      <button class="image-btn prev-img">❮</button>
+      <button class="image-btn next-img">❯</button>
+    </div>
+  </div>
+
+
+    <!-- Services -->
+    <section id="services" class="container" data-aos="fade-up" data-aos-duration="1000">
+      <h2>Nos Services</h2>
+
+      <div class="services-grid">
+        <!-- SECURITY -->
+        <article class="service-card" data-aos="fade-up" data-aos-delay="80" data-service="securite">
+          <div class="service-header">
+            <div class="icon"><i class="fas fa-shield-alt"></i></div>
+            <div>
+              <h3>Sécurité</h3>
+              <div class="service-description">Protection rapprochée, surveillance et dispositifs de prévention adaptés aux sites & événements.</div>
+            </div>
+          </div>
+
+          <div class="service-extra">
+            <p><strong>Surveillance & Gardiennage</strong> — Présence humaine qualifiée et rondes régulières pour prévenir incidents et intrusions. Nos agents sont formés aux procédures d’intervention et à la relation client.</p>
+            <p><strong>Contrôle d’accès & Systèmes</strong> — Mise en place et supervision de solutions de contrôle d’accès, caméras et alarmes, avec rapports opérationnels réguliers.</p>
+            <p><strong>Sécurité événementielle</strong> — Planification et exécution de la sécurité pour événements publics ou privés, gestion des flux, et coordination avec les services d’urgence si nécessaire.</p>
+            <!-- optional illustrative image -->
+            <!-- <img src="https://via.placeholder.com/800x400" alt="Sécurité illustration"> -->
+          </div>
+        </article>
+
+        <!-- CLEANING -->
+        <article class="service-card" data-aos="fade-up" data-aos-delay="140" data-service="nettoyage">
+          <div class="service-header">
+            <div class="icon"><i class="fas fa-broom"></i></div>
+            <div>
+              <h3>Nettoyage</h3>
+              <div class="service-description">Entretien quotidien, remises en état et protocoles hygiène adaptés aux entreprises et lieux publics.</div>
+            </div>
+          </div>
+
+          <div class="service-extra">
+            <p><strong>Entretien régulier</strong> — Plans de nettoyage sur-mesure (bureaux, commerces, résidences) avec fréquence adaptée et contrôles qualité.</p>
+            <p><strong>Nettoyage technique</strong> — Remise en état après travaux, nettoyage haute efficacité et traitement des surfaces sensibles.</p>
+            <p><strong>Produits & Durabilité</strong> — Utilisation de produits respectueux de l’environnement et méthodes qui privilégient durabilité et sécurité sanitaire.</p>
+            <!-- <img src="https://via.placeholder.com/800x400" alt="Nettoyage illustration"> -->
+          </div>
+        </article>
+
+        <!-- CATERING -->
+        <article class="service-card" data-aos="fade-up" data-aos-delay="200" data-service="restauration">
+          <div class="service-header">
+            <div class="icon"><i class="fas fa-utensils"></i></div>
+            <div>
+              <h3>Restauration</h3>
+              <div class="service-description">Repas équilibrés pour entreprises, cantines et événements, préparés selon les normes d’hygiène.</div>
+            </div>
+          </div>
+
+          <div class="service-extra">
+            <p><strong>Menus sur-mesure</strong> — Conception de menus variés et équilibrés, adaptés aux contraintes diététiques et aux préférences locales.</p>
+            <p><strong>Production & Livraison</strong> — Cuisine centralisée ou sur site selon besoin, avec logistique de distribution fiable et hygiénique.</p>
+            <p><strong>Restauration événementielle</strong> — Traiteur pour séminaires, inaugurations ou réceptions avec service professionnel et respect des normes HACCP.</p>
+            <!-- <img src="https://via.placeholder.com/800x400" alt="Restauration illustration"> -->
+          </div>
+        </article>
+
+        <!-- You can add more service cards here if needed -->
+      </div>
+    </section>
+
+    <!-- Localisation -->
+    <section id="localisation" class="container" data-aos="fade-up" data-aos-duration="1000">
+      <h2>Localisation</h2>
+      <div class="map-wrap">
+        <!-- Keep your map; adjust iframe src as desired -->
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d316.26281931704955!2d-17.1662494116317!3d14.722416345679909!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xec199699304eac9%3A0x959e8aa08b48fc15!2sCit%C3%A9%20des%20fonctionnaires%20%22Une%20famille%20un%20toit%22!5e0!3m2!1sen!2sus!4v1759446599638!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container" data-aos="fade-up" data-aos-duration="1000">
+      <h2>Contactez-nous</h2>
+      <form action="https://formspree.io/f/mnnzwjgq" method="POST" class="contact-form">
+        <input type="text" id="name" name="name" required placeholder="Votre nom complet" />
+        <input type="email" id="email" name="_replyto" required placeholder="Votre email" />
+        <input type="tel" id="phone" name="phone" placeholder="Votre numéro de téléphone" />
+        <textarea id="message" name="message" required placeholder="Votre message ici..." rows="5"></textarea>
+        <button type="submit">Envoyer</button>
+      </form>
+
+      <p style="text-align:center; margin-top:12px; color:#555;">📞 +221 77 523 44 87 &nbsp; | &nbsp; 📍 Diamniadio</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 Lat Dior Sécurité — Tous droits réservés</p>
+    </div>
+  </footer>
+
+  <!-- Scripts: AOS init, service toggle (single open), carousel logic -->
+  <script>
+    // Initialize AOS (same usage as the example site)
+    AOS.init();
+
+    // SERVICES: only one open at a time
+    (function() {
+      const serviceCards = document.querySelectorAll('.service-card');
+      serviceCards.forEach(card => {
+        card.addEventListener('click', (e) => {
+          // if clicked inside a link or button, ignore (no links here)
+          const alreadyOpen = card.classList.contains('open');
+
+          // close all
+          serviceCards.forEach(c => c.classList.remove('open'));
+
+          // toggle current (open if it was closed)
+          if (!alreadyOpen) card.classList.add('open');
+
+          // scroll card into view a bit on small screens to improve UX
+          if (card.classList.contains('open') && window.innerWidth < 700) {
+            setTimeout(() => card.scrollIntoView({ behavior:'smooth', block:'center' }), 250);
+          }
+        });
+      });
+    })();
+
+    // SIMPLE REUSABLE CAROUSEL
+    (function() {
+      const carousel = document.querySelector('.carousel');
+      if (!carousel) return;
+
+      const slidesWrap = carousel.querySelector('.slides');
+      const slides = Array.from(carousel.querySelectorAll('.slide'));
+      const prevBtn = carousel.querySelector('.prev');
+      const nextBtn = carousel.querySelector('.next');
+      const dotsContainer = carousel.querySelector('.carousel-dots');
+
+      let index = 0;
+      const total = slides.length;
+
+      // set widths (each slide is 100% so layout already handles it)
+      function update() {
+        slidesWrap.style.transform = `translateX(${-index * 100}%)`;
+        // update dots
+        if (dotsContainer.children.length) {
+          Array.from(dotsContainer.children).forEach((d, i) => {
+            d.classList.toggle('active', i === index);
+          });
+        }
+      }
+
+      // build dots
+      for (let i = 0; i < total; i++) {
+        const btn = document.createElement('button');
+        btn.setAttribute('aria-label', 'Slide ' + (i+1));
+        btn.addEventListener('click', () => { index = i; update(); resetAuto(); });
+        dotsContainer.appendChild(btn);
+      }
+      if (dotsContainer.children[index]) dotsContainer.children[index].classList.add('active');
+
+      function showNext() { index = (index + 1) % total; update(); }
+      function showPrev() { index = (index - 1 + total) % total; update(); }
+
+      nextBtn.addEventListener('click', () => { showNext(); resetAuto(); });
+      prevBtn.addEventListener('click', () => { showPrev(); resetAuto(); });
+
+      // Optional: swipe support for touch devices
+      (function addSwipe() {
+        let startX = 0, deltaX = 0, isDown = false;
+        slidesWrap.addEventListener('touchstart', e => { startX = e.touches[0].clientX; isDown = true; });
+        slidesWrap.addEventListener('touchmove', e => {
+          if (!isDown) return;
+          deltaX = e.touches[0].clientX - startX;
+        });
+        slidesWrap.addEventListener('touchend', e => {
+          isDown = false;
+          if (Math.abs(deltaX) > 50) {
+            if (deltaX < 0) showNext(); else showPrev();
+          }
+          deltaX = 0;
+          resetAuto();
+        });
+      })();
+
+      // Auto-slide (optional)
+      let autoTimer = null;
+      function startAuto() {
+        if (autoTimer) clearInterval(autoTimer);
+        autoTimer = setInterval(showNext, 5000);
+      }
+      function resetAuto() { startAuto(); }
+      startAuto();
+
+      // initial update
+      update();
+
+      // accessibility: pause auto on mouseenter, resume on leave
+      carousel.addEventListener('mouseenter', () => { if (autoTimer) clearInterval(autoTimer); });
+      carousel.addEventListener('mouseleave', () => startAuto());
+
+      // make sure slidesWrap width matches number of slides (not strictly necessary but defensive)
+      function adjustSlidesWidth() {
+        slidesWrap.style.width = (100 * total) + '%';
+        slides.forEach(s => s.style.width = (100 / total) + '%');
+      }
+      adjustSlidesWidth();
+      window.addEventListener('resize', adjustSlidesWidth);
+    })();
+      // Mobile nav toggle
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+    // About section small image carousel
+(function() {
+  const aboutCarousel = document.querySelector('.about-carousel');
+  if (!aboutCarousel) return;
+
+  const slidesWrap = aboutCarousel.querySelector('.about-slides');
+  const slides = Array.from(aboutCarousel.querySelectorAll('.about-slide'));
+  const prevBtn = aboutCarousel.querySelector('.about-prev');
+  const nextBtn = aboutCarousel.querySelector('.about-next');
+
+  let index = 0;
+  const total = slides.length;
+
+  function update() {
+    slidesWrap.style.transform = `translateX(${-index * 100}%)`;
+  }
+  function next() { index = (index + 1) % total; update(); }
+  function prev() { index = (index - 1 + total) % total; update(); }
+
+  nextBtn.addEventListener('click', next);
+  prevBtn.addEventListener('click', prev);
+
+  // Optional auto-slide
+  let timer = setInterval(next, 6000);
+  aboutCarousel.addEventListener('mouseenter', () => clearInterval(timer));
+  aboutCarousel.addEventListener('mouseleave', () => timer = setInterval(next, 6000));
+})();
+
+// Gentle carousel for about-section image
+(function() {
+  const track = document.querySelector('.image-track');
+  if (!track) return;
+
+  const images = track.querySelectorAll('img');
+  const prevBtn = document.querySelector('.prev-img');
+  const nextBtn = document.querySelector('.next-img');
+
+  let index = 0;
+  const total = images.length;
+
+  function updateSlide() {
+    track.style.transform = `translateX(${-index * 100}%)`;
+  }
+
+  nextBtn.addEventListener('click', () => {
+    index = (index + 1) % total;
+    updateSlide();
+  });
+
+  prevBtn.addEventListener('click', () => {
+    index = (index - 1 + total) % total;
+    updateSlide();
+  });
+
+  // Optional auto-slide
+  let timer = setInterval(() => {
+    index = (index + 1) % total;
+    updateSlide();
+  }, 6000);
+
+  // Pause when hovering
+  const carousel = document.querySelector('.image-carousel');
+  carousel.addEventListener('mouseenter', () => clearInterval(timer));
+  carousel.addEventListener('mouseleave', () => {
+    timer = setInterval(() => {
+      index = (index + 1) % total;
+      updateSlide();
+    }, 6000);
+  });
+})();
+
+  </script>
+</body>
+</html>
